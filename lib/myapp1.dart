@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+class Myapp1 extends StatelessWidget {
+  const Myapp1({super.key});
+
+   final List<Map<String, dynamic>> messages = const [
+    {"text": "สวัสดี", "isMe": true},
+    {"text": "หวัดดี", "isMe": false},
+    {"text": "กินข้าวยัง", "isMe": true},
+    {"text": "เรียบร้อยแล้ว", "isMe": false},
+    {"text": "โอเค", "isMe": true},
+  ];
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Title')),
+      body: ListView.builder(
+        itemCount: messages.length,
+        itemBuilder: (context, i) {
+          final m = messages[i];
+          final isMe = m['isMe'] as bool;
+          return Align(
+            alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: isMe ? Colors.blue.shade400 : Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                m['text'],
+                style: TextStyle(color: isMe ? Colors.white : Colors.black),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
